@@ -1,36 +1,34 @@
 # i915_TK_GPU_driver
 
-Experimental Intel i915 GPU and 3D rendering support for T-Kernel on ACRN
-UserVMs running on Alder Lake systems.
+[English](README.en.md) | 日本語
 
-## Contents
+Alder Lake搭載システム上のACRN UserVMで動作する、T-Kernel向けIntel i915 GPU・3D描画機能の実験コードです。
 
-- `etkernel-launch/files/` contains the eT-Kernel integration, i915 engine and
-  rendering sources, shader headers/tools, OBJ/MTL examples, host-side tests,
-  and the GPU library manual. The flat layout is retained because the sources
-  include one another by filename.
-- `tools/servicevm/` contains a host-only GPU resource handoff policy model and
-  its tests. It does not control hardware or establish that DMA has stopped.
+## 内容
 
-The eT-Kernel sources are not a standalone Linux driver. A target build needs
-the matching eT-Kernel SDK/eBinder environment and the ACRN-specific memory,
-PCI, and GPU setup described in `etkernel-launch/files/i915_gpu_lib_manual.md`.
-The direct GPU path is experimental and must not be treated as a general
-purpose or production-ready GPU driver.
+- [`etkernel-launch/files/`](etkernel-launch/files/)
+  eT-Kernelとの統合コード、i915エンジン・描画ソース、シェーダーヘッダーと生成ツール、OBJ/MTLサンプル、ホスト側テスト、GPUライブラリ手順書を収録しています。ソース間のファイル名指定によるincludeを保つため、元のフラットな配置を維持しています。
+- [`tools/servicevm/`](tools/servicevm/)
+  GPU資源引き渡し方針を検査するホスト専用モデルとテストです。実機を操作せず、DMA停止や資源所有権を証明するものでもありません。
 
-## Host-side tests
+## ビルドと制約
 
-From `etkernel-launch/files/`:
+eT-Kernel向けソースは、単独でビルドできるLinuxドライバーではありません。ターゲットビルドには対応するeT-Kernel SDK/eBinder環境と、ACRN固有のメモリ・PCI・GPU設定が必要です。詳細は[GPUライブラリ手順書](etkernel-launch/files/i915_gpu_lib_manual.md)を参照してください。
+
+GPU直接描画経路は実験段階です。汎用または製品向けドライバーとしての動作、安全な資源解放・再利用、実機での完全な検証を保証しません。
+
+## ホスト側テスト
+
+`etkernel-launch/files/`で実行:
 
 ```sh
 python3 -m unittest test_i915_gpu_3d.py test_i915_obj_model.py
 ```
 
-From `tools/servicevm/`:
+`tools/servicevm/`で実行:
 
 ```sh
 python3 -m unittest test_gpu_handoff_model.py
 ```
 
-These tests validate host-side models and source behavior; they do not replace
-target builds or hardware validation.
+これらのテストはホスト上のモデルとソースの振る舞いを検証します。ターゲットビルドや実機検証の代わりにはなりません。
