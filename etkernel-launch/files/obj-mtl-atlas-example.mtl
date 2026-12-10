@@ -1,0 +1,8 @@
+newmtl grid
+Kd 1 1 1
+map_Kd etkernel-texture-grid.ppm
+newmtl tiles
+Kd 1 1 1
+map_Kd etkernel-texture-tiles.ppm
+newmtl orange
+Kd 1 .5 0

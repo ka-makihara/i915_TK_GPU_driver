@@ -1,0 +1,30 @@
+mtllib etkernel-model.mtl
+v -1 0 -1
+v 1 0 -1
+v 1 0 1
+v -1 0 1
+v -1 2 -1
+v 1 2 -1
+v 1 2 1
+v -1 2 1
+v 0 3.2 0
+vt 0 0
+vt 1 0
+vt 1 1
+vt 0 1
+vt .5 1
+usemtl grid
+f 1/1 2/2 6/3 5/4
+usemtl tiles
+f 2/1 3/2 7/3 6/4
+usemtl grid
+f 3/1 4/2 8/3 7/4
+usemtl tiles
+f 4/1 1/2 5/3 8/4
+usemtl base
+f 1 4 3 2
+usemtl roof
+f 5/1 6/2 9/5
+f 6/1 7/2 9/5
+f 7/1 8/2 9/5
+f 8/1 5/2 9/5

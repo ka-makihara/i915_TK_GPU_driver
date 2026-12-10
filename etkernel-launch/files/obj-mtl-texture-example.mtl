@@ -1,0 +1,6 @@
+newmtl first
+Kd 1 1 1
+map_Kd etkernel-texture-input.ppm
+newmtl second
+Kd 1 1 1
+map_Kd etkernel-texture-input.ppm

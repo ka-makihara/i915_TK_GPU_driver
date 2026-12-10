@@ -1,0 +1,11 @@
+newmtl grid
+Kd 1 1 1
+map_Kd etkernel-texture-grid.ppm
+newmtl tiles
+Kd 1 1 1
+map_Kd etkernel-texture-tiles.ppm
+newmtl base
+Kd .2 .2 .2
+newmtl roof
+Kd 1 1 1
+map_Kd etkernel-texture-roof.ppm

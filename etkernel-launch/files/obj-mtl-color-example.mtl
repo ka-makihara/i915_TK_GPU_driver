@@ -1,0 +1,4 @@
+newmtl red
+Kd 1 0.125 0.125
+newmtl blue
+Kd 0.125 0.25 1
